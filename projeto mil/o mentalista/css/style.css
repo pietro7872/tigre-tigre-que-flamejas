@@ -1,0 +1,985 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Spectral:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --preto-noite: #080706;
+    --preto-tinta: #0f0d0b;
+    --carvao: #171411;
+    --grafite: #242019;
+    --vinho-profundo: #2b050b;
+    --vermelho-redjohn: #9d1825;
+    --vermelho-seco: #5f0f18;
+    --latão-antigo: #a88746;
+    --dourado-antigo: #c3a15a;
+    --oliva-sombra: #3e4634;
+    --papel: #d9c7a4;
+    --papel-claro: #f3e7cf;
+    --texto-claro: #f0e6d4;
+    --texto-suave: #d2c3aa;
+    --linha: rgba(195, 161, 90, 0.28);
+    --painel: rgba(20, 17, 14, 0.92);
+    --painel-claro: rgba(38, 32, 25, 0.88);
+    --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+    --fonte-texto: 'Spectral', Georgia, serif;
+    --fonte-interface: 'Manrope', Arial, sans-serif;
+    --movimento-x: 0px;
+    --movimento-y: 0px;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--texto-claro);
+    font-family: var(--fonte-interface);
+    background:
+        linear-gradient(rgba(8, 7, 6, 0.9), rgba(8, 7, 6, 0.97)),
+        radial-gradient(circle at 16% 4%, rgba(157, 24, 37, 0.22), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(62, 70, 52, 0.24), transparent 30%),
+        linear-gradient(135deg, var(--preto-noite), var(--preto-tinta) 48%, var(--carvao));
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(239, 227, 200, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 227, 200, 0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+body.modo-investigacao {
+    background:
+        linear-gradient(rgba(11, 10, 9, 0.78), rgba(11, 10, 9, 0.96)),
+        radial-gradient(circle at 50% 0, rgba(179, 154, 97, 0.16), transparent 35%),
+        var(--preto-noite);
+}
+
+.barra-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: 0;
+    height: 3px;
+    background-color: var(--dourado-antigo);
+}
+
+.introducao {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        linear-gradient(rgba(11, 10, 9, 0.92), rgba(11, 10, 9, 0.96)),
+        url("../img/red-john.webp") center / cover;
+    animation: fechar-arquivo 0.7s ease forwards;
+    animation-delay: 3.15s;
+}
+
+.introducao::before {
+    content: "";
+    position: absolute;
+    width: min(520px, 84vw);
+    height: min(520px, 84vw);
+    border: 1px solid rgba(179, 154, 97, 0.32);
+    transform: rotate(45deg) scale(0.82);
+    animation: marca-arquivo 2.2s ease forwards;
+}
+
+.selo-introducao {
+    position: absolute;
+    top: 26%;
+    display: grid;
+    gap: 2px;
+    padding: 10px 16px;
+    border: 1px solid var(--linha);
+    color: var(--dourado-antigo);
+    text-align: center;
+    text-transform: uppercase;
+    background-color: rgba(11, 10, 9, 0.72);
+    opacity: 0;
+    animation: carimbar 0.65s ease forwards;
+    animation-delay: 0.35s;
+}
+
+.selo-introducao span {
+    font-family: var(--fonte-titulo);
+    font-size: 1.45rem;
+}
+
+.selo-introducao small {
+    font-size: 0.72rem;
+    letter-spacing: 0.08rem;
+}
+
+.titulo-introducao {
+    position: relative;
+    z-index: 1;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.7rem, 9vw, 6.2rem);
+    color: var(--papel-claro);
+    text-align: center;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    animation: revelar-titulo 1s ease forwards;
+    animation-delay: 0.95s;
+}
+
+.titulo-introducao::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 0;
+    height: 2px;
+    background-color: var(--dourado-antigo);
+    transform: translateX(-50%);
+    animation: risco-dossie 0.85s ease forwards;
+    animation-delay: 1.55s;
+}
+
+.frase-introducao {
+    position: absolute;
+    bottom: 24%;
+    color: var(--texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    opacity: 0;
+    animation: subir-frase 0.75s ease forwards;
+    animation-delay: 2.05s;
+}
+
+.Cabecalho {
+    position: relative;
+    overflow: hidden;
+    min-height: 88vh;
+    padding: 20px 20px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    background:
+        linear-gradient(180deg, rgba(11, 10, 9, 0.58), rgba(11, 10, 9, 0.88)),
+        url("../img/o-mentalista.png.webp") center 20% / cover;
+    border-bottom: 1px solid var(--linha);
+}
+
+.Cabecalho::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    background: linear-gradient(transparent, var(--preto-noite));
+    pointer-events: none;
+}
+
+.menu-principal {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-principal a {
+    padding: 8px 12px;
+    border: 1px solid rgba(239, 227, 200, 0.2);
+    color: var(--texto-claro);
+    text-decoration: none;
+    font-size: 0.92rem;
+    background-color: rgba(11, 10, 9, 0.56);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.menu-principal a:hover,
+.menu-principal a.ativo {
+    border-color: var(--dourado-antigo);
+    background-color: rgba(179, 154, 97, 0.18);
+    transform: translateY(-2px);
+}
+
+.hero-conteudo {
+    position: relative;
+    z-index: 1;
+    width: min(850px, 100%);
+    margin: 0 auto;
+    translate: var(--movimento-x) var(--movimento-y);
+    animation: entrada-hero 0.9s ease both;
+    animation-delay: 3.25s;
+}
+
+.etiqueta-hero {
+    margin-bottom: 10px;
+    color: var(--dourado-antigo);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.titulo-cabecalho {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1;
+    color: var(--papel-claro);
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.78);
+}
+
+.subtitulo-cabecalho {
+    width: min(680px, 100%);
+    margin: 16px auto 0;
+    color: var(--texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+}
+
+.botao-hero,
+.botao-modo,
+.botao-topo,
+.aba-dossie,
+.pergunta {
+    font-family: inherit;
+}
+
+.acoes-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.botao-hero {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px solid var(--dourado-antigo);
+    color: var(--papel-claro);
+    text-decoration: none;
+    font-weight: 700;
+    background-color: rgba(59, 7, 16, 0.76);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.botao-modo {
+    padding: 12px 18px;
+    border: 1px solid rgba(239, 227, 200, 0.28);
+    color: var(--texto-claro);
+    font-weight: 700;
+    cursor: pointer;
+    background-color: rgba(11, 10, 9, 0.55);
+    transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.botao-hero:hover,
+.botao-modo:hover,
+body.modo-investigacao .botao-modo {
+    background-color: var(--vermelho-seco);
+    border-color: var(--dourado-antigo);
+    transform: translateY(-3px);
+}
+
+.Estrutura {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 34px 20px;
+}
+
+.painel-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.painel-status article,
+.secao,
+.dossie,
+.frase-redjohn,
+.linha-tempo,
+.personagens,
+.curiosidades {
+    border: 1px solid var(--linha);
+    background: linear-gradient(145deg, var(--painel), rgba(17, 15, 13, 0.92));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.painel-status article {
+    padding: 22px;
+    text-align: center;
+}
+
+.numero-contador {
+    display: block;
+    font-family: var(--fonte-titulo);
+    color: var(--dourado-antigo);
+    font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+.painel-status p {
+    color: var(--texto-suave);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.secao {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 28px;
+    align-items: center;
+    padding: clamp(20px, 4vw, 32px);
+}
+
+#section2 {
+    display: block;
+}
+
+.secao h2,
+.dossie h2,
+.linha-tempo h2,
+.personagens h2,
+.curiosidades h2 {
+    margin-bottom: 14px;
+    color: var(--dourado-antigo);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 4vw, 2.15rem);
+}
+
+.secao p,
+.texto-dossie p,
+.evento-linha p,
+.grade-personagens p,
+.resposta p {
+    color: var(--texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: clamp(1rem, 2.5vw, 1.12rem);
+    line-height: 1.75;
+}
+
+.secao p + p {
+    margin-top: 12px;
+}
+
+.secao strong {
+    color: var(--papel-claro);
+}
+
+.animacao-entrada {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animacao-entrada.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.moldura-imagem {
+    position: relative;
+    overflow: hidden;
+    min-height: 285px;
+    border: 1px solid rgba(239, 227, 200, 0.22);
+    background-color: var(--carvao);
+}
+
+.moldura-imagem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 48%, rgba(11, 10, 9, 0.68));
+    pointer-events: none;
+}
+
+.imagem-mentalista {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 285px;
+    object-fit: cover;
+    filter: saturate(0.86) contrast(1.06);
+    transition: transform 0.55s ease, filter 0.55s ease;
+}
+
+.moldura-imagem:hover .imagem-mentalista {
+    transform: scale(1.045);
+    filter: saturate(0.98) contrast(1.1);
+}
+
+.imagem-redjohn-card {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle, rgba(157, 24, 37, 0.14), transparent 56%),
+        var(--preto-noite);
+}
+
+.imagem-redjohn-card::after {
+    background: linear-gradient(180deg, transparent 62%, rgba(8, 7, 6, 0.78));
+}
+
+.imagem-redjohn-card .imagem-mentalista {
+    width: min(260px, 76%);
+    height: auto;
+    min-height: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    opacity: 0.92;
+    filter: saturate(0.95) contrast(1.12) brightness(0.9);
+}
+
+.imagem-redjohn-card:hover .imagem-mentalista {
+    transform: scale(1.04);
+}
+
+figcaption {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1;
+    padding: 8px 10px;
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+    background-color: rgba(11, 10, 9, 0.72);
+}
+
+.imagem-placeholder.sem-imagem {
+    display: grid;
+    place-items: center;
+}
+
+.imagem-placeholder.sem-imagem img {
+    display: none;
+}
+
+.imagem-placeholder.sem-imagem::before {
+    content: "Imagem não encontrada";
+    color: rgba(239, 227, 200, 0.52);
+    font-family: var(--fonte-titulo);
+}
+
+.cards-informacoes,
+.grade-personagens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.card-info,
+.grade-personagens article {
+    padding: 18px;
+    border: 1px solid rgba(179, 154, 97, 0.22);
+    background-color: rgba(11, 10, 9, 0.42);
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.card-info:hover,
+.grade-personagens article:hover {
+    border-color: var(--dourado-antigo);
+    background-color: rgba(59, 7, 16, 0.24);
+    transform: translateY(-5px);
+}
+
+.card-info.destaque-card {
+    animation: card-marcado 0.75s ease;
+}
+
+.card-info h3,
+.grade-personagens h3 {
+    margin-bottom: 8px;
+    color: var(--papel-claro);
+    font-family: var(--fonte-titulo);
+    font-size: 1.02rem;
+}
+
+#lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 20px;
+    list-style: none;
+}
+
+#lista li {
+    padding: 8px 12px;
+    border: 1px solid rgba(179, 154, 97, 0.24);
+    color: var(--texto-claro);
+    background-color: rgba(11, 10, 9, 0.4);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+#lista li:hover {
+    background-color: rgba(101, 16, 26, 0.72);
+    transform: translateY(-3px);
+}
+
+.dossie,
+.frase-redjohn,
+.linha-tempo,
+.personagens,
+.curiosidades {
+    padding: clamp(20px, 4vw, 32px);
+}
+
+.frase-redjohn {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.48fr);
+    gap: clamp(20px, 4vw, 38px);
+    align-items: center;
+    background:
+        linear-gradient(135deg, rgba(8, 7, 6, 0.96), rgba(43, 5, 11, 0.72)),
+        radial-gradient(circle at 82% 45%, rgba(157, 24, 37, 0.24), transparent 32%);
+}
+
+.frase-redjohn::before {
+    content: "“";
+    position: absolute;
+    top: -58px;
+    left: 18px;
+    color: rgba(195, 161, 90, 0.1);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(10rem, 22vw, 18rem);
+    line-height: 1;
+}
+
+.frase-redjohn-conteudo {
+    position: relative;
+    z-index: 1;
+}
+
+.rotulo-frase {
+    margin-bottom: 12px;
+    color: var(--dourado-antigo);
+    font-family: var(--fonte-interface);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.frase-redjohn blockquote {
+    max-width: 760px;
+    color: var(--papel-claro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.2rem, 6vw, 4.9rem);
+    font-weight: 700;
+    line-height: 0.98;
+}
+
+.frase-redjohn p {
+    max-width: 720px;
+    margin-top: 18px;
+    color: var(--texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: clamp(1rem, 2.4vw, 1.14rem);
+    line-height: 1.72;
+}
+
+.frase-redjohn strong {
+    color: var(--papel-claro);
+}
+
+.marca-redjohn {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 310px;
+}
+
+.marca-redjohn::before {
+    content: "";
+    position: absolute;
+    width: min(320px, 72vw);
+    aspect-ratio: 1;
+    border: 1px solid rgba(195, 161, 90, 0.16);
+    background:
+        radial-gradient(circle, rgba(157, 24, 37, 0.18), transparent 58%),
+        rgba(8, 7, 6, 0.22);
+    transform: rotate(45deg);
+}
+
+.marca-redjohn::after {
+    content: "";
+    position: absolute;
+    width: min(260px, 64vw);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(157, 24, 37, 0.22), transparent 64%);
+    filter: blur(18px);
+    z-index: -1;
+}
+
+.marca-redjohn img {
+    width: min(255px, 70vw);
+    mix-blend-mode: screen;
+    filter: saturate(0.95) contrast(1.14) brightness(0.92);
+    opacity: 0.92;
+    animation: respirar-marca 4.8s ease-in-out infinite;
+}
+
+.dossie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.aba-dossie,
+.pergunta {
+    border: 1px solid rgba(179, 154, 97, 0.28);
+    color: var(--texto-claro);
+    cursor: pointer;
+    background-color: rgba(11, 10, 9, 0.42);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.aba-dossie {
+    padding: 10px 14px;
+    font-weight: 700;
+}
+
+.aba-dossie:hover,
+.aba-dossie.ativa {
+    color: var(--papel-claro);
+    background-color: var(--vermelho-seco);
+    transform: translateY(-2px);
+}
+
+.texto-dossie {
+    display: none;
+    padding: 18px;
+    border-left: 3px solid var(--vermelho-seco);
+    background-color: rgba(11, 10, 9, 0.34);
+}
+
+.texto-dossie.ativo {
+    display: block;
+    animation: abrir-dossie 0.42s ease;
+}
+
+.texto-dossie h3 {
+    margin-bottom: 8px;
+    color: var(--papel-claro);
+    font-family: var(--fonte-titulo);
+}
+
+.evento-linha {
+    position: relative;
+    padding: 18px 18px 18px 30px;
+    border-left: 2px solid var(--vermelho-seco);
+}
+
+.evento-linha::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--carvao);
+    background-color: var(--dourado-antigo);
+}
+
+.evento-linha span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--papel-claro);
+    font-family: var(--fonte-titulo);
+}
+
+.acordeao {
+    display: grid;
+    gap: 10px;
+}
+
+.pergunta {
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.pergunta:hover,
+.pergunta.ativa {
+    background-color: rgba(101, 16, 26, 0.58);
+}
+
+.resposta {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    border-left: 2px solid var(--vermelho-seco);
+    background-color: rgba(11, 10, 9, 0.26);
+    transition: grid-template-rows 0.35s ease;
+}
+
+.resposta.aberta {
+    grid-template-rows: 1fr;
+}
+
+.resposta p {
+    min-height: 0;
+    padding: 0 16px;
+}
+
+.resposta.aberta p {
+    padding: 14px 16px 16px;
+}
+
+.botao-topo {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 8;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--dourado-antigo);
+    color: var(--papel-claro);
+    font-size: 1.25rem;
+    cursor: pointer;
+    background-color: rgba(59, 7, 16, 0.92);
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.botao-topo.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.rodape {
+    padding: 22px 12px;
+    text-align: center;
+    color: var(--texto-suave);
+    background-color: rgba(11, 10, 9, 0.92);
+    border-top: 1px solid var(--linha);
+}
+
+@keyframes fechar-arquivo {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes marca-arquivo {
+    from {
+        opacity: 0;
+        transform: rotate(45deg) scale(0.72);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+@keyframes carimbar {
+    from {
+        opacity: 0;
+        transform: translateY(-14px) scale(1.08);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes revelar-titulo {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        letter-spacing: 0.08rem;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0;
+    }
+}
+
+@keyframes risco-dossie {
+    to {
+        width: min(360px, 70vw);
+    }
+}
+
+@keyframes subir-frase {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entrada-hero {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes abrir-dossie {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes card-marcado {
+    50% {
+        border-color: var(--dourado-antigo);
+        background-color: rgba(101, 16, 26, 0.35);
+    }
+}
+
+@keyframes respirar-marca {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+@media (max-width: 900px) {
+    .Cabecalho {
+        min-height: 82vh;
+        background-position: center top;
+    }
+
+    .secao {
+        grid-template-columns: 1fr;
+    }
+
+    .frase-redjohn {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-informacoes,
+    .grade-personagens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .introducao {
+        animation-delay: 2.75s;
+    }
+
+    .selo-introducao {
+        top: 20%;
+    }
+
+    .frase-introducao {
+        bottom: 20%;
+    }
+
+    .Cabecalho {
+        min-height: 100svh;
+        padding: 14px 14px 48px;
+    }
+
+    .menu-principal {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .menu-principal a {
+        flex: 0 0 auto;
+        font-size: 0.86rem;
+    }
+
+    .Estrutura {
+        gap: 20px;
+        padding: 22px 12px;
+    }
+
+    .painel-status,
+    .cards-informacoes,
+    .grade-personagens {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-status article,
+    .secao,
+    .dossie,
+    .frase-redjohn,
+    .linha-tempo,
+    .personagens,
+    .curiosidades {
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .moldura-imagem,
+    .imagem-mentalista {
+        min-height: 220px;
+    }
+
+    .marca-redjohn {
+        min-height: 230px;
+    }
+
+    .dossie-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .botao-topo {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

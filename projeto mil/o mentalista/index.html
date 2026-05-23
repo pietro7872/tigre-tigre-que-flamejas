@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Mentalist</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="css/script.js" defer></script>
+  </head>
+  <body>
+    <div class="introducao">
+      <div class="selo-introducao">
+        <span>CBI</span>
+        <small>Arquivo confidencial</small>
+      </div>
+      <h1 class="titulo-introducao">O Mentalista</h1>
+      <p class="frase-introducao">Caso Red John aberto</p>
+    </div>
+
+    <header class="Cabecalho">
+      <nav class="menu-principal" aria-label="Navegação principal">
+        <a href="#section1">Série</a>
+        <a href="#section2">Jane</a>
+        <a href="#section3">CBI</a>
+        <a href="#section4">Temas</a>
+        <a href="#red-john-frase">Red John</a>
+        <a href="#section5">Linha do tempo</a>
+        <a href="#section6">Personagens</a>
+      </nav>
+
+      <div class="hero-conteudo">
+        <p class="etiqueta-hero">Arquivo CBI • Caso Red John</p>
+        <h1 class="titulo-cabecalho">O Mentalista</h1>
+        <p class="subtitulo-cabecalho">
+          Observação, mistério e vingança em uma investigação que atravessa a
+          mente de Patrick Jane.
+        </p>
+        <div class="acoes-hero">
+          <a class="botao-hero" href="#section1">Abrir investigação</a>
+          <button class="botao-modo" type="button">Modo investigação</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="Estrutura">
+      <section class="painel-status animacao-entrada" aria-label="Informações rápidas sobre a série">
+        <article>
+          <span class="numero-contador" data-valor="7">0</span>
+          <p>temporadas</p>
+        </article>
+
+        <article>
+          <span class="numero-contador" data-valor="151">0</span>
+          <p>episódios</p>
+        </article>
+
+        <article>
+          <span class="numero-contador" data-valor="2008">0</span>
+          <p>estreia</p>
+        </article>
+      </section>
+
+      <section id="section1" class="secao animacao-entrada">
+        <div class="conteudo-secao">
+          <h2 class="subtitulo">Sobre a Série</h2>
+          <p class="paragrafo1">
+            <strong>The Mentalist</strong> é uma série policial americana que
+            estreou em 2008. A história acompanha Patrick Jane, um consultor do
+            CBI que usa observação, psicologia e raciocínio rápido para ajudar a
+            resolver crimes complexos.
+          </p>
+          <p>
+            Antes de trabalhar com investigações, Jane fingia ser médium na
+            televisão. Depois de uma tragédia causada pelo assassino Red John,
+            ele passa a usar suas habilidades para buscar justiça e enfrentar o
+            próprio passado.
+          </p>
+          <p>
+            O charme da série está no contraste entre casos policiais comuns e a
+            mente incomum de Jane. Ele não “adivinha”: ele lê comportamento,
+            monta armadilhas psicológicas e usa detalhes aparentemente pequenos
+            para chegar à verdade.
+          </p>
+        </div>
+
+        <figure class="moldura-imagem">
+          <img
+            src="img/o-mentalista.png.webp"
+            alt="Patrick Jane observando um caso"
+            class="imagem-mentalista"
+          />
+        </figure>
+      </section>
+
+      <section id="section2" class="secao animacao-entrada">
+        <h2 class="subtitulo-2">A mente por trás da investigação</h2>
+        <p>
+          <strong>Patrick Jane</strong> não depende de armas ou métodos
+          tradicionais. Ele percebe expressões, gestos, mentiras e pequenos
+          detalhes que quase ninguém nota. Seu jeito irônico e provocador muitas
+          vezes incomoda os suspeitos, mas também revela verdades escondidas.
+        </p>
+
+        <div class="cards-informacoes">
+          <article class="card-info">
+            <h3>Gênero</h3>
+            <p>Drama policial, investigação e suspense psicológico.</p>
+          </article>
+
+          <article class="card-info">
+            <h3>Protagonista</h3>
+            <p>Patrick Jane, um homem brilhante marcado pela culpa e pela perda.</p>
+          </article>
+
+          <article class="card-info">
+            <h3>Conflito</h3>
+            <p>A busca por Red John move grande parte da jornada da série.</p>
+          </article>
+
+          <article class="card-info">
+            <h3>Tom</h3>
+            <p>Elegante, irônico e sombrio, com humor entre investigações pesadas.</p>
+          </article>
+
+          <article class="card-info">
+            <h3>Ambientação</h3>
+            <p>Casos na Califórnia, salas de investigação, interrogatórios e cenas de campo.</p>
+          </article>
+
+          <article class="card-info">
+            <h3>Marca visual</h3>
+            <p>O sorriso vermelho de Red John funciona como símbolo de ameaça e trauma.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="dossie animacao-entrada">
+        <h2>Dossiê do consultor</h2>
+        <div class="dossie-grid">
+          <button class="aba-dossie ativa" type="button" data-alvo="observacao">
+            Observação
+          </button>
+          <button class="aba-dossie" type="button" data-alvo="manipulacao">
+            Psicologia
+          </button>
+          <button class="aba-dossie" type="button" data-alvo="redjohn">
+            Red John
+          </button>
+        </div>
+
+        <article class="texto-dossie ativo" id="observacao">
+          <h3>Leitura de detalhes</h3>
+          <p>
+            Jane observa roupas, expressões, escolhas de palavras e reações
+            pequenas. A série transforma percepção em ferramenta de investigação.
+          </p>
+        </article>
+
+        <article class="texto-dossie" id="manipulacao">
+          <h3>Jogos mentais</h3>
+          <p>
+            Muitas soluções aparecem quando Jane provoca suspeitos e cria
+            situações para revelar mentiras, medo ou culpa.
+          </p>
+        </article>
+
+        <article class="texto-dossie" id="redjohn">
+          <h3>O símbolo da obsessão</h3>
+          <p>
+            Red John representa o trauma de Jane. A busca por ele dá à série uma
+            tensão maior do que os casos isolados.
+          </p>
+        </article>
+      </section>
+
+      <section id="red-john-frase" class="frase-redjohn animacao-entrada">
+        <div class="frase-redjohn-conteudo">
+          <p class="rotulo-frase">A marca de Red John</p>
+          <blockquote>
+            “Tigre, Tigre que flamejas nas florestas da noite; que mão ou olho
+            imortal pôde traçar tua terrível simetria?”
+          </blockquote>
+          <p>
+            A frase, inspirada no poema <strong>The Tyger</strong>, aparece na
+            série como uma assinatura sombria ligada ao mistério de Red John.
+            Ela combina com o vilão porque une beleza, medo e obsessão em uma
+            única imagem.
+          </p>
+        </div>
+
+        <figure class="marca-redjohn">
+          <img
+            src="img/red-john.webp"
+            alt="Símbolo vermelho de Red John"
+          />
+        </figure>
+      </section>
+
+      <section id="section3" class="secao animacao-entrada">
+        <div class="conteudo-secao">
+          <h2>A equipe da CBI e a busca por Red John</h2>
+          <ul id="lista">
+            <li><strong>Patrick Jane</strong></li>
+            <li><strong>Teresa Lisbon</strong></li>
+            <li><strong>Kimball Cho</strong></li>
+            <li><strong>Wayne Rigsby</strong></li>
+            <li><strong>Grace Van Pelt</strong></li>
+          </ul>
+          <p>
+            A equipe do CBI trabalha com Patrick Jane para investigar casos e
+            encontrar Red John, o criminoso que marcou sua vida para sempre.
+            Mesmo com métodos diferentes, eles criam uma relação de confiança,
+            lealdade e parceria.
+          </p>
+          <p>
+            A série mistura mistério, humor, tensão e emoção. Por trás dos casos
+            de cada episódio, existe uma história maior sobre culpa, vingança,
+            amizade e reconstrução.
+          </p>
+        </div>
+
+        <figure class="moldura-imagem imagem-placeholder">
+          <img
+            src="img/equipe-cbi.webp"
+            alt="Equipe da CBI em The Mentalist"
+            class="imagem-mentalista"
+          />
+          <figcaption>Equipe da CBI: parceria, tensão e confiança.</figcaption>
+        </figure>
+      </section>
+
+      <section id="section4" class="secao animacao-entrada">
+        <div class="conteudo-secao">
+          <h2>Por que a série chama atenção?</h2>
+          <div class="cards-informacoes">
+            <article class="card-info">
+              <h3>Observação</h3>
+              <p>Jane mostra que pequenos detalhes podem mudar toda uma investigação.</p>
+            </article>
+
+            <article class="card-info">
+              <h3>Atmosfera</h3>
+              <p>O tom da série mistura elegância, mistério e perigo constante.</p>
+            </article>
+
+            <article class="card-info">
+              <h3>Redenção</h3>
+              <p>A jornada de Jane também é sobre lidar com erros e tentar seguir em frente.</p>
+            </article>
+          </div>
+        </div>
+
+        <figure class="moldura-imagem imagem-placeholder imagem-redjohn-card">
+          <img
+            src="img/red-john.webp"
+            alt="Símbolo ou referência visual a Red John"
+            class="imagem-mentalista"
+          />
+          <figcaption>Red John: a presença que assombra a jornada de Jane.</figcaption>
+        </figure>
+      </section>
+
+      <section id="section5" class="linha-tempo animacao-entrada">
+        <h2>Linha do tempo da jornada</h2>
+        <div class="evento-linha">
+          <span>Antes do CBI</span>
+          <p>Patrick Jane ganha fama fingindo ser médium e lendo pessoas em público.</p>
+        </div>
+        <div class="evento-linha">
+          <span>A tragédia</span>
+          <p>Red John muda a vida de Jane e transforma sua inteligência em busca por justiça.</p>
+        </div>
+        <div class="evento-linha">
+          <span>O consultor</span>
+          <p>No CBI, Jane resolve casos usando lógica, intuição e provocação.</p>
+        </div>
+        <div class="evento-linha">
+          <span>A obsessão</span>
+          <p>A busca por Red John testa os limites morais de Jane e afeta todos ao redor.</p>
+        </div>
+        <div class="evento-linha">
+          <span>Reconstrução</span>
+          <p>A série também mostra Jane tentando encontrar algum tipo de paz após tanta perda.</p>
+        </div>
+      </section>
+
+      <section id="section6" class="personagens animacao-entrada">
+        <h2>Personagens principais</h2>
+        <div class="grade-personagens">
+          <article>
+            <h3>Patrick Jane</h3>
+            <p>Consultor brilhante, sarcástico e ferido pelo passado.</p>
+          </article>
+
+          <article>
+            <h3>Teresa Lisbon</h3>
+            <p>Líder da equipe, firme, ética e um dos principais apoios de Jane.</p>
+          </article>
+
+          <article>
+            <h3>Kimball Cho</h3>
+            <p>Agente direto, sério e excelente em interrogatórios.</p>
+          </article>
+
+          <article>
+            <h3>Wayne Rigsby</h3>
+            <p>Agente leal, impulsivo e muito ligado à equipe.</p>
+          </article>
+
+          <article>
+            <h3>Grace Van Pelt</h3>
+            <p>Inteligente, dedicada e importante nas investigações tecnológicas.</p>
+          </article>
+
+          <article>
+            <h3>Red John</h3>
+            <p>O antagonista que transforma a série em uma busca pessoal e sombria.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="curiosidades animacao-entrada">
+        <h2>Elementos que definem a série</h2>
+        <div class="acordeao">
+          <button class="pergunta ativa" type="button">Por que Patrick Jane chama atenção?</button>
+          <div class="resposta aberta">
+            <p>Porque ele resolve crimes sem parecer um detetive tradicional. Ele observa, provoca e desmonta mentiras com inteligência social.</p>
+          </div>
+
+          <button class="pergunta" type="button">Qual é o papel de Red John?</button>
+          <div class="resposta">
+            <p>Red John é mais do que um vilão: ele representa culpa, perda e obsessão. A presença dele muda o tom da série.</p>
+          </div>
+
+          <button class="pergunta" type="button">O que diferencia The Mentalist de outras séries policiais?</button>
+          <div class="resposta">
+            <p>A série mistura investigação semanal com uma trama emocional longa, centrada no trauma e na inteligência de Jane.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="rodape">
+        <p>Feito por Pietro Molina Scatena</p>
+        <p>Copyright © 2024 The Mentalist. Todos os direitos reservados.</p>
+      </footer>
+    </main>
+
+    <button class="botao-topo" type="button" aria-label="Voltar ao topo">↑</button>
+  </body>
+</html>
